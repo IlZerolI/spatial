@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/performance-budget.json",
+  "budgets": [
+    {
+      "resource": "total",
+      "budget": 500
+    },
+    {
+      "resource": "javascript",
+      "budget": 300
+    },
+    {
+      "resource": "css",
+      "budget": 50
+    },
+    {
+      "resource": "third-party",
+      "budget: 150
+    },
+    {
+      "resource": "fonts",
+      "budget": 100
+    },
+    {
+      "resource": "images",
+      "budget": 200
+    }
+  ],
+  "thresholds": {
+    "fcp": 1800,
+    "lcp": 2500,
+    "fid": 100,
+    "cls": 0.1,
+    "ttfb": 600
+  }
+}

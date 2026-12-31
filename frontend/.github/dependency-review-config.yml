@@ -1,0 +1,53 @@
+# Dependency Review Configuration
+# https://github.com/actions/dependency-review-action
+
+# Severity threshold for vulnerabilities
+# Options: low, moderate, high, critical
+severity-threshold: high
+
+# Fail on licenses that are not allowed
+# SPDX license identifiers
+allow-licenses:
+  - MIT
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - CC0-1.0
+  - Unlicense
+  - Zlib
+  - WTFPL
+
+# Deny specific licenses
+deny-licenses:
+  - GPL-2.0
+  - GPL-3.0
+  - AGPL-3.0
+  - LGPL-2.0
+  - LGPL-3.0
+
+# Scope of dependency check
+# Options: runtime, development, all
+scope: all
+
+# Ignore specific vulnerabilities (GHSA IDs)
+# Use sparingly and with justification
+ignore-vulnerabilities:
+  # Example: GHSA-xxxx-xxxx-xxxx
+  # - GHSA-xxxx-xxxx-xxxx
+
+# Configuration for private registries
+# private-registries:
+#   - url: https://npm.pkg.github.com
+#     token: ${{ secrets.GITHUB_TOKEN }}
+
+# Fail on dependency cycles
+fail-on-cycles: true
+
+# Maximum number of dependencies to check
+# 0 = no limit
+max-dependencies: 0
+
+# Ignore dependencies that are not in package-lock.json
+# (e.g., optional dependencies that failed to install)
+ignore-missing-lockfile: false

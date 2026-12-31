@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@stores/*": ["src/stores/*"],
+      "@types/*": ["src/types/*"],
+      "@utils/*": ["src/utils/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@workers/*": ["src/workers/*"]
+    }
+  },
+  "include": ["src", "postcss.config.js", "tailwind.config.js"],
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/workers/**/*",
+    "src/test/**/*",
+    "src/components/ui/**/*.stories.tsx",
+    "src/hooks/**/*",
+    "src/utils/**/*",
+    "src/services/**/*",
+    "src/components/ui/AnalysisPanel.tsx",
+    "src/components/ui/CameraBookmarks.tsx",
+    "src/components/ui/DrawingTools.tsx",
+    "src/components/ui/KeyboardShortcuts.tsx",
+    "src/components/ui/LayerList.tsx",
+    "src/components/ui/LayerPanel.tsx",
+    "src/components/ui/MiniMap.tsx",
+    "src/components/ui/Panel.tsx",
+    "src/components/ui/ProjectDashboard.tsx",
+    "src/components/ui/TimeOfDayControl.tsx"
+  ],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

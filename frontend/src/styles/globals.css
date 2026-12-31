@@ -1,0 +1,427 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #0a0e14;
+    --color-bg-secondary: #111820;
+    --color-bg-tertiary: #161f2b;
+    --color-panel: #141d29;
+    --color-panel-hover: #1a2534;
+    --color-border: #243042;
+    --color-border-light: #2e3d52;
+    --color-text: #e8edf3;
+    --color-text-secondary: #94a3b8;
+    --color-text-muted: #64748b;
+    --color-accent: #22d3ee;
+    --color-accent-hover: #06b6d4;
+    --color-accent-dim: #155e6e;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+    --color-success: #4ade80;
+    --color-highlight: #f472b6;
+  }
+
+  * {
+    @apply border-spatial-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply spatial-bg text-spatial-text antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    @apply h-full w-full;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-text);
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-spatial-border-light rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-spatial-text-muted;
+  }
+
+  ::-webkit-scrollbar-corner {
+    @apply bg-transparent;
+  }
+}
+
+@layer components {
+  .spatial-panel {
+    @apply bg-spatial-panel border border-spatial-border rounded-lg shadow-panel
+           transition-all duration-200 ease-in-out;
+  }
+
+  .spatial-panel-hover:hover {
+    @apply shadow-panel-hover border-spatial-border-light;
+  }
+
+  .spatial-btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5
+           text-sm font-medium rounded-md
+           transition-all duration-150 ease-in-out
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-spatial-accent
+           focus-visible:ring-offset-2 focus-visible:ring-offset-spatial-bg
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .spatial-btn-primary {
+    @apply spatial-btn bg-spatial-accent text-spatial-bg;
+    background-color: var(--color-accent);
+  }
+  .spatial-btn-primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+  .spatial-btn-primary:active {
+    background-color: var(--color-accent-dim);
+  }
+
+  .spatial-btn-secondary {
+    @apply spatial-btn bg-spatial-bg-tertiary text-spatial-text border border-spatial-border;
+    background-color: var(--color-bg-tertiary);
+  }
+  .spatial-btn-secondary:hover {
+    background-color: var(--color-panel-hover);
+  }
+  .spatial-btn-secondary:active {
+    background-color: var(--color-border);
+  }
+
+  .spatial-btn-ghost {
+    @apply spatial-btn text-spatial-text-secondary;
+    background-color: transparent;
+  }
+  .spatial-btn-ghost:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+  }
+  .spatial-btn-ghost:active {
+    background-color: var(--color-border);
+  }
+
+  .spatial-btn-danger {
+    @apply spatial-btn text-spatial-error;
+    background-color: color-mix(in srgb, var(--color-error) 15%, transparent);
+  }
+
+  .spatial-btn-danger:hover {
+    background-color: color-mix(in srgb, var(--color-error) 25%, transparent);
+  }
+
+  .spatial-btn-danger:active {
+    background-color: color-mix(in srgb, var(--color-error) 35%, transparent);
+  }
+
+  .spatial-input {
+    @apply w-full px-3 py-2 bg-spatial-bg-tertiary border border-spatial-border
+           text-spatial-text placeholder-spatial-text-muted
+           rounded-md text-sm
+           transition-all duration-150 ease-in-out
+           focus:outline-none focus:border-spatial-accent focus:ring-1 focus:ring-spatial-accent
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .spatial-select {
+    @apply spatial-input appearance-none bg-no-repeat bg-right pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .spatial-label {
+    @apply block text-xs font-medium text-spatial-text-secondary mb-1.5 uppercase tracking-wide;
+  }
+
+  .spatial-divider {
+    @apply h-px bg-spatial-border my-2;
+  }
+
+  .spatial-tooltip {
+    @apply fixed z-tooltip px-3 py-2 bg-spatial-bg-tertiary border border-spatial-border
+           rounded-md text-xs text-spatial-text-secondary shadow-modal
+           pointer-events-none animate-fade-in;
+  }
+
+  .spatial-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .spatial-badge-info {
+    @apply spatial-badge bg-spatial-accent-dim text-spatial-accent;
+  }
+
+  .spatial-badge-warning {
+    @apply spatial-badge text-spatial-warning;
+    background-color: color-mix(in srgb, #fbbf24 30%, transparent);
+  }
+
+  .spatial-badge-error {
+    @apply spatial-badge text-spatial-error;
+    background-color: color-mix(in srgb, #f87171 30%, transparent);
+  }
+
+  .spatial-badge-success {
+    @apply spatial-badge text-spatial-success;
+    background-color: color-mix(in srgb, #4ade80 30%, transparent);
+  }
+
+  .spatial-card {
+    @apply spatial-panel p-4;
+  }
+
+  .spatial-section {
+    @apply space-y-4;
+  }
+
+  .spatial-section-title {
+    @apply text-sm font-semibold text-spatial-text flex items-center gap-2;
+  }
+
+  .spatial-icon-btn {
+    @apply p-1.5 rounded-md text-spatial-text-secondary;
+    background-color: transparent;
+  }
+  .spatial-icon-btn:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+  }
+  .spatial-icon-btn:active {
+    background-color: var(--color-border);
+  }
+  .spatial-icon-btn {
+    transition: all 150ms ease-in-out;
+  }
+
+  .spatial-tab {
+    @apply px-3 py-1.5 text-sm font-medium rounded-md;
+    color: var(--color-text-secondary);
+    background-color: transparent;
+  }
+  .spatial-tab:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+  }
+  .spatial-tab[data-state="active"] {
+    color: var(--color-accent);
+    background-color: var(--color-accent-dim);
+  }
+  .spatial-tab {
+    transition: all 150ms ease-in-out;
+  }
+}
+
+@layer utilities {
+  .spatial-bg {
+    @apply bg-spatial-bg;
+  }
+
+  .shadow-panel {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-panel-hover {
+    box-shadow: 0 8px 48px rgba(0, 0, 0, 0.4);
+  }
+
+  .shadow-modal {
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Missing spatial color utilities */
+  .bg-spatial-border-light {
+    background-color: var(--color-border-light);
+  }
+  .border-spatial-border-light {
+    border-color: var(--color-border-light);
+  }
+  .text-spatial-border-light {
+    color: var(--color-border-light);
+  }
+  .bg-spatial-text-muted {
+    background-color: var(--color-text-muted);
+  }
+  .text-spatial-text-muted {
+    color: var(--color-text-muted);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Missing hover/active state utilities for spatial colors */
+  .hover\:bg-spatial-accent-hover:hover {
+    background-color: var(--color-accent-hover);
+  }
+  .hover\:bg-spatial-panel-hover:hover {
+    background-color: var(--color-panel-hover);
+  }
+  .hover\:bg-spatial-bg-tertiary:hover {
+    background-color: var(--color-bg-tertiary);
+  }
+  .hover\:text-spatial-text:hover {
+    color: var(--color-text);
+  }
+  .active\:bg-spatial-accent-dim:active {
+    background-color: var(--color-accent-dim);
+  }
+  .active\:bg-spatial-border:active {
+    background-color: var(--color-border);
+  }
+  .active\:text-spatial-accent:active {
+    color: var(--color-accent);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-slide-up {
+    animation: slideUp 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-slide-down {
+    animation: slideDown 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-light) transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass-panel {
+    background-color: color-mix(in srgb, var(--color-panel) 80%, transparent);
+    @apply backdrop-blur-lg border;
+    border-color: color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Three.js canvas styles */
+.canvas-container {
+  @apply absolute inset-0;
+}
+
+.canvas-container canvas {
+  @apply block w-full h-full;
+  display: block;
+}
+
+/* MapLibre map styles */
+.map-container {
+  @apply absolute inset-0;
+}
+
+.map-container .maplibregl-map {
+  @apply w-full h-full;
+}
+
+/* Leaflet/OpenLayers map styles */
+.ol-map {
+  @apply w-full h-full;
+}
+
+.ol-viewport {
+  @apply bg-spatial-bg;
+}
+
+/* Custom range input */
+input[type="range"] {
+  @apply appearance-none bg-transparent cursor-pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  @apply h-1 bg-spatial-border rounded-full;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-spatial-accent rounded-full;
+  margin-top: -1.5rem;
+  transition: all 150ms ease-in-out;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background-color: var(--color-accent-hover);
+}
+
+input[type="range"]::-moz-range-track {
+  @apply h-1 bg-spatial-border rounded-full border-0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  @apply w-4 h-4 bg-spatial-accent rounded-full border-0
+         transition-all duration-150 ease-in-out hover:scale-110;
+}
+
+/* Focus visible polyfill */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  @apply outline-none ring-2 ring-spatial-accent ring-offset-2 ring-offset-spatial-bg;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

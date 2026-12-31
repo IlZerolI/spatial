@@ -1,0 +1,99 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+
+# Build outputs
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (local development)
+data/
+backend/data/
+frontend/public/data/
+
+# Logs
+*.log
+logs/
+backend/logs/
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+frontend/coverage/
+
+# Test artifacts
+test-results.xml
+backend/test.db
+backend/test.db-journal
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Cache
+.cache/
+frontend/.cache/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Editor directories and files
+*.vscode/
+*.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# IDE - IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Misc
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local development overrides
+docker-compose.override.yml
+# Lighthouse
+.lighthouseci/
