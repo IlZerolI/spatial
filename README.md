@@ -2,9 +2,6 @@
 
 > **Advanced 3D Geospatial Visualization & Intelligence Platform**
 
-[![CI](https://github.com/IlZerolI/spatial/actions/workflows/ci.yml/badge.svg)](https://github.com/IlZerolI/spatial/actions/workflows/ci.yml)
-[![CD](https://github.com/IlZerolI/spatial/actions/workflows/cd.yml/badge.svg)](https://github.com/IlZerolI/spatial/actions/workflows/cd.yml)
-[![Coverage](https://codecov.io/gh/IlZerolI/spatial/branch/main/graph/badge.svg)](https://codecov.io/gh/IlZerolI/spatial)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.2-blue.svg)](https://react.dev/)
